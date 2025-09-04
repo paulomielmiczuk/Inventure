@@ -1,0 +1,133 @@
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: #fff;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+body.loaded { opacity: 1; }
+
+html { scroll-behavior: smooth; }
+header {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+}
+
+header h1 {
+  font-weight: 600;
+  font-size: 2rem;
+  margin: 1rem 0 0.5rem;
+}
+
+header h2 {
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #862222;
+  font-weight: bold;
+  transition: color 0.2s ease;
+}
+
+nav ul li a:hover { color: #333; }
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem 1rem;
+}
+
+main > section {
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+body.loaded main > section { opacity: 1; transform: translateY(0); }
+
+.broker-card {
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.broker-card img {
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+}
+
+.broker-card h4 {
+  margin: 0.5rem 0 0.25rem;
+  color: #862222;
+  font-weight: 600;
+}
+
+.broker-card p {
+  font-size: 0.9rem;
+  color: #555;
+  text-align: center;
+  margin: 0.25rem 0;
+}
+
+.broker-card .performance {
+  font-weight: 600;
+  color: #333;
+}
+
+.broker-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+.swiper { padding: 2rem 0; }
+.swiper-slide { width: auto; }
+
+#contact a {
+  color: #862222;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#contact a:hover { text-decoration: underline; }
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  background-color: #f9f9f9;
+  color: #555;
+}
+
+@media (max-width: 1024px) { .swiper-slide { width: 250px; } }
+@media (max-width: 768px) { .swiper-slide { width: 200px; } }
+@media (max-width: 480px) {
+  .broker-card { min-height: 280px; }
+  header h1 { font-size: 1.6rem; }
+  header h2 { font-size: 1rem; }
+  .swiper-slide { width: 90%; }
+  nav ul { gap: 1rem; }
+}

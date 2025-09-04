@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiting Without Limits</title>
+  <%= stylesheet_link_tag "style", "data-turbo-track": "reload" %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+</head>
+<body>
+
+<header>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#future">Future</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <h1>Recruiting Without Limits.</h1>
+  <h2>Speed and Scale.</h2>
+</header>
+
+<main>
+  <section id="about">
+    <p>
+      We’re building a new model for recruitment. One that combines revenue sharing, a marketing engine,
+      a competitive broker community, and an AI-driven learning platform. This is recruitment rewritten
+      for the modern era.
+    </p>
+  </section>
+
+  <section id="future">
+    <h3>Future Ideas</h3>
+    <ul>
+      <li>Community feed for brokers to share insights and success stories.</li>
+      <li>AI-driven suggestions for matching candidates with opportunities.</li>
+      <li>Interactive dashboards with performance metrics and learning recommendations.</li>
+    </ul>
+  </section>
+
+  <section id="community">
+    <h3>Broker Community Feed</h3>
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        <% @brokers&.each do |broker| %>
+          <div class="swiper-slide">
+            <div class="broker-card">
+              <% if broker.photo.attached? %>
+                <%= cl_image_tag broker.photo.key, width: 80, height: 80, crop: "thumb", gravity: "face", class: "broker-photo", alt: broker.name %>
+              <% else %>
+                <%= image_tag "fallback.png", width: 80, height: 80, class: "broker-photo", alt: broker.name %>
+              <% end %>
+              <h4><%= broker.name %></h4>
+              <p><%= broker.description %></p>
+              <span class="performance">Score: <%= broker.score %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h3>Contact</h3>
+    <p>Email: <a href="mailto:mielmiczukpaulo@gmail.com">mielmiczukpaulo@gmail.com</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/paulomielmiczuk/" target="_blank">View Profile</a></p>
+    <p>WhatsApp: <a href="https://wa.me/5511959025295" target="_blank">+55 11 95902-5295</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 Recruiting Without Limits.</p>
+  <p>Paulo da Costa Mielmiczuk</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => { document.body.classList.add("loaded"); }, 400);
+
+  const cards = document.querySelectorAll('.broker-card');
+  if(cards.length){
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry, i) => {
+        if(entry.isIntersecting){
+          setTimeout(() => { entry.target.classList.add('show'); }, i*150);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(card => observer.observe(card));
+  }
+
+  new Swiper('.swiper', {
+    slidesPerView: 3,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: { delay: 3000, disableOnInteraction: false },
+    breakpoints: {
+      480: { slidesPerView: 1 },
+      768: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
